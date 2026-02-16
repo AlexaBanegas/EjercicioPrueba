@@ -12,6 +12,9 @@ namespace EjercicioPrueba.Helpers
             {
                 Log.Information(accion);
             }
+
+         
         }
+
     }
 }

@@ -5,7 +5,7 @@ using System.Data;
 using System.Web;
 using System.Web.Optimization;
 using System.Web.Routing;
-using System.Configuration; // Necesario para leer el web.config
+using System.Configuration; 
 using Serilog;
 using Serilog.Sinks.MSSqlServer;
 
@@ -15,11 +15,11 @@ namespace EjercicioPrueba
     {
         void Application_Start(object sender, EventArgs e)
         {
-           
+
             RouteConfig.RegisterRoutes(RouteTable.Routes);
             BundleConfig.RegisterBundles(BundleTable.Bundles);
 
-      
+
             string connectionString = ConfigurationManager.ConnectionStrings["BIT_Restaurante_Conn"].ConnectionString;
 
             // 1. Configuración de Columnas para tu Board
@@ -49,13 +49,14 @@ namespace EjercicioPrueba
                     sinkOptions: new MSSqlServerSinkOptions
                     {
                         TableName = "UserLogs",
-                        AutoCreateSqlTable = true 
+                        AutoCreateSqlTable = true
                     },
                     columnOptions: columnOptions)
                 .CreateLogger();
 
-            // 3. Log de inicio (Aparecerá en el Board apenas abras el proyecto)
             Log.Information("Sistema BIT Restaurante Iniciado por el servidor BANEGAS");
+
+
         }
 
         void Application_End(object sender, EventArgs e)
